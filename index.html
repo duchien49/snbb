@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Index</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 100px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      a {
+        text-shadow: 0 0 5px #fff, 0 0 10px #0ff, 0 0 20px #0ff;
+        margin: 20px;
+        font-size: 24px;
+      }
+      /* Xí gái chạy troll */
+      #xigai {
+        position: absolute;
+        top: 150px;
+        left: 50px;
+        font-size: 24px;
+        color: white;
+        text-shadow: 0 0 5px #fff, 0 0 10px #f0f, 0 0 20px #f0f;
+        cursor: default;
+        padding: 10px 20px;
+        border: 2px solid white;
+        border-radius: 8px;
+        transition: top 0.6s ease-in-out, left 0.6s ease-in-out; /* lâu và mượt hơn */
+      }
+      /* Đẹp gái link */
+      #depgai {
+        display: inline-block;
+        font-size: 24px;
+        color: white;
+        text-decoration: none;
+        border: 2px solid white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+      #depgai:hover {
+        color: yellow;
+        border-color: yellow;
+        text-shadow: 0 0 10px yellow, 0 0 20px orange;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Bạn đang mong đợi điều dề</h1>
+    <h2>Có phải đang chờ toai làm gì đóa phải khum</h2>
+
+    <!-- Xí gái chạy troll -->
+    <div id="xigai">Xí gái thì ấn vào đây</div>
+
+    <!-- Đẹp gái link -->
+    <a id="depgai" href="xinhgai.html">Đẹp gái thì ấn vào đây</a>
+
+    <script>
+      const xigai = document.getElementById("xigai");
+
+      function randomPosition() {
+        const maxX = window.innerWidth - xigai.offsetWidth - 20;
+        const maxY = window.innerHeight - xigai.offsetHeight - 20;
+        const newX = Math.floor(Math.random() * maxX);
+        const newY = Math.floor(Math.random() * maxY);
+        xigai.style.left = newX + "px";
+        xigai.style.top = newY + "px";
+      }
+
+      // Khi đưa chuột vào thì chạy sang chỗ khác
+      xigai.addEventListener("mouseenter", randomPosition);
+
+      // Nếu click được thì troll
+      xigai.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert(
+          "Xinh tới mức Đức thấy là mắt chữ A miệng chữ O tim loạn nhịp vậy mà bảo xí gái, sạo ghia 😘😍🫣🫶"
+        );
+      });
+    </script>
+  </body>
+</html>

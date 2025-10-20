@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tulip Cake</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", sans-serif;
+
+        /* Nền pastel nhiều màu */
+        background: linear-gradient(
+          135deg,
+          #ffeef8,
+          #e6f7ff,
+          #fff9e6,
+          #f3e8ff,
+          #e8fff3
+        );
+        background-size: 400% 400%;
+        animation: gradientFlow 18s ease infinite;
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .scene {
+        position: relative;
+        width: 600px;
+        height: 500px;
+      }
+
+      /* Bình tưới */
+      .can {
+        position: absolute;
+        top: 50px;
+        left: 300px;
+        width: 120px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .can:hover {
+        transform: rotate(-10deg) scale(1.05);
+      }
+
+      /*  Giọt nước */
+      .drop {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: #00c3ff;
+        border-radius: 50%;
+        top: 100px;
+        left: 300px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      img {
+        position: relative;
+        z-index: 1; /*giống với overlay (chèn đè) */
+      }
+
+      .drop {
+        position: absolute;
+        z-index: 2; /* nằm trên ảnh */
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(280px);
+          opacity: 0;
+        }
+      }
+
+      .overlay {
+        position: absolute;
+        bottom: 150px; /* điều chỉnh vị trí theo ý */
+        left: 215px;
+        width: 120px;
+        z-index: 3; /* nằm trên bánh và giọt nước */
+        opacity: 0; /* ban đầu ẩn */
+        transition: opacity 1s ease; /* mượt mà khi hiện */
+      }
+      .overlay.show {
+        opacity: 1;
+      }
+      .botulip {
+        position: absolute;
+        bottom: -130px; /* điều chỉnh vị trí theo ý */
+        left: 20px;
+        width: 260px;
+        z-index: 2;
+        transform: rotate(30deg);
+      }
+
+      /* điều chỉnh vị trí Bánh kem  */
+      .cake {
+        position: absolute;
+        bottom: 0;
+        left: 45px;
+        width: 200px;
+        height: 200px;
+      }
+      /*  điều chỉnh hình ảnh bánh kem */
+      .cake img {
+        width: 250%;
+        height: 225%;
+        border-radius: 70px;
+        transform: translateY(-160px);
+      }
+      /* chữ bên trái */
+      .text-left {
+        position: absolute;
+        left: -320px; /* điều chỉnh để ra ngoài bên trái */
+        top: 65%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #5bb1c9;
+        font-weight: bold;
+        width: 56%;
+      }
+      /* chữ bên phải */
+      .text-right {
+        position: absolute;
+        right: -320px; /* điều chỉnh để ra ngoài bên phải */
+        top: 65%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #e27fbf;
+        font-weight: bold;
+        width: 56%;
+      }
+      /*  Lời chúc */
+      .message {
+        position: absolute;
+        top: 20px; /* cho xuống một chút để nhìn cân đối */
+        width: 100%; /* rộng toàn màn hình */
+        text-align: center; /* căn giữa nội dung */
+        white-space: nowrap; /* không cho xuống dòng */
+
+        font-size: 2.5em;
+        color: #ff1493;
+        text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4;
+
+        opacity: 0;
+        animation: appear 3s forwards;
+      }
+
+      @keyframes appear {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <!--  Bình tưới (ấn để bật/tắt nước) -->
+      <img src="binhnuoc.png" class="can" id="wateringCan" alt="Bình tưới" />
+
+      <!-- 💧 Nước (tạo sẵn nhiều giọt) -->
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <!--  Ảnh phủ, chèn tulip và bó hoa --> 
+      <img src="tulip.png" class="overlay" id="tulip" alt="Hoa trang trí" />
+      <img
+        src="botulip1.png"
+        class="botulip"
+        id="botulip"
+        alt="tulip trang trí"
+      />
+      <!--  Bánh kem  -->
+      <div class="cake">
+        <img src="banhkem.png" alt="Bánh kem" />
+      </div>
+      <!-- chữ bên trái -->
+      <div class="text-left">
+        Chúc bạn luôn vui vẻ, mỉm cười, xinh tươi và đạt được nhiều
+        thành công trong những chặn đường sắp tới nhé🥰. Dù có bao nhiêu gập
+        ghềnh, trắc trở và đôi khi phải khiến ta rơi nước mắt nhưng với lòng
+        kiêu hãnh, sự tự tin và tinh thần bất khuất thì Đức tin rằng bạn sẽ luôn
+        vượt qua❤️❤️‍🔥. Hãy luôn giữ mãi trong tim chữ TULIPS và Tulip-Blood
+        nhé!🌸🌷💐
+      </div>
+
+      <!-- chữ bên phải -->
+      <div class="text-right">
+        Mãi hạnh phúc và thành công 🌟 TULIPS là "Thoughtful, Understanding,
+        Love, Inspiration, Patience, Sharing". Hãy cố gắng để mai sau không phải
+        khó xử trước những câu hỏi như: Lương bao nhiu rồi? Khi nào mua xe? Có
+        người yêu chưa? (Cái này Đức giúp được🤭😘🫶) Bao giờ lên chức / thăng
+        tiến?,....🌷💐
+      </div>
+
+      <!-- 🎉 Lời chúc -->
+      <div class="message">🎉 Chúc Mừng Sinh Nhật 🎂</div>
+    </div>
+
+    <script>
+      const can = document.getElementById("wateringCan"); //tạo bình nước
+      const drops = document.querySelectorAll(".drop"); //tạo nước rơi
+      const tulip = document.getElementById("tulip"); //tạo hoa khi nước rơi
+      let watering = false;
+      let interval;
+
+      can.addEventListener("click", () => { //bình nước khi ấn sẽ có nước rơi
+        if (!watering) {
+          watering = true;
+          let i = 0;
+          interval = setInterval(() => {
+            const drop = drops[i % drops.length];
+            drop.style.left = 280 + Math.random() * 40 + "px";
+            drop.style.opacity = 1;
+            drop.style.animation = "fall 2s linear";
+            setTimeout(() => {
+              drop.style.opacity = 0;
+              drop.style.animation = "none";
+            }, 2000);
+            i++;
+          }, 400); // mỗi 0.4s có 1 giọt rơi
+          // 🌸 hiện tulip sau 2 giây
+          setTimeout(() => {
+            tulip.classList.add("show");
+          }, 2000);
+        } else {
+          watering = false;
+          clearInterval(interval);
+        }
+      });
+    </script>
+  </body>
+</html>
